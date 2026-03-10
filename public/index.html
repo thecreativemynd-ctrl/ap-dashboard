@@ -1,0 +1,2386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audience Path · Competitive Intelligence Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0B1F4B;
+  --navy-mid: #122466;
+  --navy-light: #1a2f7a;
+  --gold: #C9A030;
+  --gold-light: #e8be4a;
+  --cream: #F5F3EE;
+  --red: #D32F2F;
+  --red-light: #ef5350;
+  --green: #2E7D32;
+  --green-light: #43a047;
+  --amber: #F57C00;
+  --bg: #070F28;
+  --surface: #0E1C42;
+  --surface2: #152152;
+  --border: rgba(201,160,48,0.18);
+  --border-soft: rgba(255,255,255,0.07);
+  --text: #E8E6DF;
+  --text-muted: #8890aa;
+  --text-dim: #5a6280;
+  --teads: #e05c2a;
+  --seedtag: #5bc85b;
+  --undertone: #7b5ce0;
+  --gumgum: #1cb0f6;
+  --ap: #C9A030;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(135deg, var(--navy) 0%, #0a1535 60%, #0d1d4a 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.5);
+}
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 64px;
+}
+.logo-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.logo-ap {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+.logo-sep { color: var(--text-dim); font-size: 18px; }
+.logo-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.header-date {
+  margin-left: auto;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+}
+.live-dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  margin-right: 6px;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; } 50% { opacity: 0.3; }
+}
+
+/* ── NAV ── */
+.nav-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 0 32px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-bar::-webkit-scrollbar { display: none; }
+.nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0;
+}
+.nav-tab {
+  padding: 14px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+.nav-tab:hover { color: var(--text); }
+.nav-tab.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+/* ── LAYOUT ── */
+.main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+/* ── SECTION ── */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ── UTILS ── */
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+.section-sub {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 24px;
+}
+.card-gold { border-color: rgba(201,160,48,0.3); }
+.label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+.badge-gold { background: rgba(201,160,48,0.15); color: var(--gold); border: 1px solid rgba(201,160,48,0.3); }
+.badge-red { background: rgba(211,47,47,0.15); color: #ef5350; border: 1px solid rgba(211,47,47,0.3); }
+.badge-green { background: rgba(46,125,50,0.15); color: #43a047; border: 1px solid rgba(46,125,50,0.3); }
+.badge-blue { background: rgba(28,176,246,0.15); color: #1cb0f6; border: 1px solid rgba(28,176,246,0.3); }
+.badge-amber { background: rgba(245,124,0,0.15); color: #fb8c00; border: 1px solid rgba(245,124,0,0.3); }
+.mb-8 { margin-bottom: 8px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-24 { margin-bottom: 24px; }
+.mb-32 { margin-bottom: 32px; }
+.divider { border: none; border-top: 1px solid var(--border-soft); margin: 28px 0; }
+
+/* ── STAT BOX ── */
+.stat-box {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 20px 24px;
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ── COMPANY COLORS ── */
+.c-ap { color: var(--ap); }
+.c-teads { color: var(--teads); }
+.c-seedtag { color: var(--seedtag); }
+.c-undertone { color: var(--undertone); }
+.c-gumgum { color: var(--gumgum); }
+
+.dot-ap { background: var(--ap); }
+.dot-teads { background: var(--teads); }
+.dot-seedtag { background: var(--seedtag); }
+.dot-undertone { background: var(--undertone); }
+.dot-gumgum { background: var(--gumgum); }
+
+.dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+/* ── COMPETITOR CARD ── */
+.competitor-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 28px;
+  transition: border-color 0.2s;
+}
+.competitor-card:hover { border-color: rgba(201,160,48,0.25); }
+.comp-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.comp-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.comp-tagline {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+.threat-ring {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid;
+}
+.threat-ring .t-num {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1;
+}
+.threat-ring .t-label {
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 1px;
+}
+.threat-high { border-color: #ef5350; color: #ef5350; }
+.threat-med { border-color: #fb8c00; color: #fb8c00; }
+.threat-low { border-color: #43a047; color: #43a047; }
+
+.comp-section-label {
+  font-size: 10px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+  margin-top: 16px;
+}
+.pill-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border-soft);
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.04);
+}
+.strength-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.strength-bar-label { font-size: 12px; color: var(--text-muted); width: 140px; flex-shrink: 0; }
+.strength-bar-track {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.06);
+  overflow: hidden;
+}
+.strength-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.8s ease;
+}
+.strength-bar-val {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text-dim);
+  width: 28px;
+  text-align: right;
+}
+
+/* ── BATTLE CARD ── */
+.battle-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.battle-header {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.battle-vs {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+.battle-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.battle-col {
+  padding: 20px 24px;
+}
+.battle-col:first-child {
+  border-right: 1px solid var(--border-soft);
+}
+.battle-col-title {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+}
+.battle-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.battle-icon { flex-shrink: 0; margin-top: 1px; }
+.kill-shot-box {
+  margin: 0 24px 20px;
+  background: linear-gradient(135deg, rgba(201,160,48,0.08), rgba(201,160,48,0.03));
+  border: 1px solid rgba(201,160,48,0.25);
+  border-radius: 10px;
+  padding: 16px;
+}
+.kill-shot-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.kill-shot-text {
+  font-size: 13px;
+  color: var(--cream);
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* ── COMPARISON TABLE ── */
+.comp-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+.comp-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border-soft);
+}
+.comp-table th:first-child { border-radius: 10px 0 0 0; }
+.comp-table th:last-child { border-radius: 0 10px 0 0; }
+.comp-table td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: middle;
+}
+.comp-table tr:last-child td { border-bottom: none; }
+.comp-table tr:nth-child(even) td { background: rgba(255,255,255,0.018); }
+.check { color: var(--green-light); font-size: 15px; }
+.cross { color: var(--red-light); font-size: 15px; }
+.partial { color: var(--amber); font-size: 12px; }
+.feature-highlight td { background: rgba(201,160,48,0.04) !important; }
+
+/* ── PRICING ── */
+.pricing-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color 0.25s;
+}
+.pricing-card:hover { border-color: rgba(201,160,48,0.3); }
+.pricing-card.featured {
+  border-color: rgba(201,160,48,0.4);
+  background: linear-gradient(160deg, rgba(201,160,48,0.06), var(--surface));
+}
+.pricing-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--cream);
+}
+.pricing-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.pricing-features { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.pricing-features li {
+  font-size: 13px;
+  color: var(--text-muted);
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.pricing-best {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold);
+  margin-top: 4px;
+}
+
+/* ── NEWS ── */
+.news-item {
+  display: flex;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.news-item:last-child { border-bottom: none; }
+.news-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text-dim);
+  flex-shrink: 0;
+  width: 70px;
+  padding-top: 2px;
+}
+.news-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+.news-content { flex: 1; }
+.news-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+.news-body {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.filter-btn {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border-soft);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+.filter-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+.filter-btn.active {
+  background: rgba(201,160,48,0.12);
+  border-color: rgba(201,160,48,0.4);
+  color: var(--gold);
+}
+
+/* ── SWOT ── */
+.swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border-radius: 14px; overflow: hidden; }
+.swot-cell { padding: 24px; }
+.swot-cell-s { background: rgba(46,125,50,0.12); border: 1px solid rgba(46,125,50,0.2); }
+.swot-cell-w { background: rgba(211,47,47,0.1); border: 1px solid rgba(211,47,47,0.2); }
+.swot-cell-o { background: rgba(201,160,48,0.08); border: 1px solid rgba(201,160,48,0.2); }
+.swot-cell-t { background: rgba(123,92,224,0.1); border: 1px solid rgba(123,92,224,0.2); }
+.swot-head {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+.swot-item {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.5;
+}
+.swot-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+/* ── STRATEGY TAB ── */
+.region-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 24px;
+  transition: border-color 0.2s;
+}
+.region-card:hover { border-color: rgba(201,160,48,0.25); }
+.region-flag {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+.region-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+.region-market {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--gold);
+  margin: 10px 0 2px;
+}
+.region-market-label { font-size: 11px; color: var(--text-dim); margin-bottom: 14px; }
+.region-item {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+  line-height: 1.5;
+}
+.region-item strong { color: var(--cream); font-weight: 600; }
+
+.risk-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 22px;
+  border-left: 3px solid;
+}
+.risk-card.high { border-left-color: var(--red-light); }
+.risk-card.med { border-left-color: var(--amber); }
+.risk-card.low { border-left-color: var(--green-light); }
+.risk-type {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+.risk-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+.risk-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+.risk-mitigation {
+  font-size: 12px;
+  color: var(--green-light);
+  line-height: 1.5;
+}
+.risk-mitigation::before { content: '→ '; }
+
+.phase-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.phase-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 80px;
+  font-weight: 800;
+  color: rgba(201,160,48,0.06);
+  position: absolute;
+  right: 16px;
+  top: 8px;
+  line-height: 1;
+  pointer-events: none;
+}
+.phase-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.phase-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 14px;
+}
+.phase-item {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.5;
+}
+.phase-item::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 10px;
+  top: 2px;
+}
+
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 20px;
+}
+.metric-type {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.metric-type.leading { color: var(--gold); }
+.metric-type.lagging { color: var(--gumgum); }
+.metric-type.northstar { color: var(--green-light); }
+.metric-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.metric-bullet { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── OVERVIEW extras ── */
+.positioning-block {
+  background: linear-gradient(135deg, rgba(201,160,48,0.07), rgba(11,31,75,0.4));
+  border: 1px solid rgba(201,160,48,0.25);
+  border-radius: 14px;
+  padding: 28px;
+}
+.pos-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 6px;
+}
+.pos-quote {
+  font-size: 16px;
+  font-style: italic;
+  color: var(--gold);
+  margin: 12px 0;
+  line-height: 1.5;
+}
+.pos-compare {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+.pos-item {
+  background: rgba(0,0,0,0.25);
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+.pos-item-label { font-size: 11px; color: var(--text-dim); margin-bottom: 4px; font-family: 'DM Mono', monospace; }
+.pos-item-val { font-size: 13px; font-weight: 600; color: var(--cream); line-height: 1.4; }
+
+.advantage-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 22px;
+  border-top: 3px solid var(--gold);
+}
+.adv-icon { font-size: 26px; margin-bottom: 10px; }
+.adv-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--cream); margin-bottom: 6px; }
+.adv-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeInUp { from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)} }
+@keyframes shimmer { 0%{background-position:-400px 0}100%{background-position:400px 0} }
+.shimmer-line {
+  background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 4px;
+  height: 12px;
+  margin-bottom: 6px;
+}
+.live-intel-box {
+  background: linear-gradient(135deg, rgba(201,160,48,0.07), rgba(201,160,48,0.03));
+  border: 1px solid rgba(201,160,48,0.3);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  animation: fadeInUp 0.35s ease;
+}
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(201,160,48,0.1);
+  border: 1px solid rgba(201,160,48,0.25);
+  border-radius: 4px;
+  padding: 2px 7px;
+  margin-bottom: 8px;
+}
+.live-news-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(201,160,48,0.1);
+  border: 1px solid rgba(201,160,48,0.2);
+  border-radius: 3px;
+  padding: 1px 6px;
+  margin-left: 8px;
+}
+#refresh-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 18px rgba(201,160,48,0.35); }
+#refresh-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .main { padding: 16px; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .battle-body { grid-template-columns: 1fr; }
+  .battle-col:first-child { border-right: none; border-bottom: 1px solid var(--border-soft); }
+  .pos-compare { grid-template-columns: 1fr; }
+  .swot-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo-block">
+      <span class="logo-ap">AUDIENCE PATH</span>
+      <span class="logo-sep">×</span>
+      <span class="logo-title">Competitive Intelligence</span>
+    </div>
+    <div class="header-right" style="margin-left:auto;display:flex;align-items:center;gap:16px;">
+    <div id="refresh-status" style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text-dim);letter-spacing:0.06em;display:none;"></div>
+    <div class="header-date"><span class="live-dot"></span><span id="header-date-label">Q2 2026 · INTERNAL USE ONLY</span></div>
+    <button id="refresh-btn" onclick="refreshAllIntel()" style="background:linear-gradient(135deg,var(--gold),#b8901f);color:#060e1e;border:none;border-radius:8px;padding:8px 18px;font-family:'Syne',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.05em;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all 0.2s;box-shadow:0 2px 12px rgba(201,160,48,0.2);">
+      <span id="refresh-icon">⚡</span><span id="refresh-label">Refresh Intel</span>
+    </button>
+  </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <button class="nav-tab active" data-tab="overview">Overview</button>
+    <button class="nav-tab" data-tab="competitors">Competitors</button>
+    <button class="nav-tab" data-tab="battlecards">Battle Cards</button>
+    <button class="nav-tab" data-tab="tech">Tech Comparison</button>
+    <button class="nav-tab" data-tab="pricing">Pricing & GTM</button>
+    <button class="nav-tab" data-tab="news">News</button>
+    <button class="nav-tab" data-tab="swot">SWOT</button>
+    <button class="nav-tab" data-tab="strategy">Strategy & Regional</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ════════════════════════════════════════════
+     TAB 1 · OVERVIEW
+════════════════════════════════════════════ -->
+<section class="section active" id="tab-overview">
+  <div class="section-title">Executive Overview</div>
+  <div class="section-sub">Audience Path competitive positioning · Q2–Q4 2026</div>
+
+  <!-- Stat row -->
+  <div class="grid-4 mb-32">
+    <div class="stat-box">
+      <div class="stat-num">$50B+</div>
+      <div class="stat-label">Premium Video SOM<br>where AP competes</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">$240B+</div>
+      <div class="stat-label">Open Web SAM<br>40% of total digital spend</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Key Regions<br>US · EMEA · APAC · LATAM</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">+28%</div>
+      <div class="stat-label">Growth Potential<br>open web vs walled garden</div>
+    </div>
+  </div>
+
+  <!-- Positioning -->
+  <div class="positioning-block mb-32">
+    <div class="pos-title">The "Audience Company" Positioning</div>
+    <div class="pos-quote">"We don't just sell video impressions. We sell Audience Connections."</div>
+    <p style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:16px;">
+      Audience Path is not a publisher network (media-centric like Teads) and not a context scanner (context-centric like Seedtag). AP is the <strong style="color:var(--cream)">Relationship Owner</strong> — combining 1st Party Data + Video Graph for deterministic audience connections at scale across premium OLV and CTV.
+    </p>
+    <div class="pos-compare">
+      <div class="pos-item">
+        <div class="pos-item-label">Teads model</div>
+        <div class="pos-item-val">Publisher-Centric<br><span style="color:var(--text-dim);font-size:11px;">Media supply, contextual overlay</span></div>
+      </div>
+      <div class="pos-item" style="border:1px solid rgba(201,160,48,0.3);">
+        <div class="pos-item-label" style="color:var(--gold);">AP model</div>
+        <div class="pos-item-val" style="color:var(--gold);">Relationship Owner<br><span style="font-size:11px;">1P Data + Video Graph + Outcomes</span></div>
+      </div>
+      <div class="pos-item">
+        <div class="pos-item-label">Seedtag model</div>
+        <div class="pos-item-val">Context-Centric<br><span style="color:var(--text-dim);font-size:11px;">Contextual signals, no audience data</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dailymotion context -->
+  <div class="card card-gold mb-32">
+    <div class="label mb-8">Parent Company Context</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--cream);margin-bottom:6px;">Dailymotion For Business</div>
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.6;">Owned by Canal+ Group. Global Video SSP with 5,000+ premium publishers across EMEA, APAC, and LATAM. Two distinct brands operating in tandem.</p>
+      </div>
+      <div>
+        <div style="margin-bottom:12px;">
+          <div class="badge badge-gold mb-8">Audience Path</div>
+          <p style="font-size:13px;color:var(--text-muted);">US Innovation Lab — AI-powered audience intelligence, launched Nov 5 2025. Neuro-Predictive engine, Mirrors/SmartReach/RAY.</p>
+        </div>
+        <div>
+          <div class="badge" style="background:rgba(255,255,255,0.06);color:var(--text-muted);border:1px solid var(--border-soft);" class="mb-8">Dailymotion</div>
+          <p style="font-size:13px;color:var(--text-muted);margin-top:6px;">Global Scale Engine — EMEA / APAC / LATAM distribution, brand safe premium video supply.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 Winning Advantages -->
+  <div class="label mb-16">3 Winning Advantages</div>
+  <div class="grid-3 mb-32">
+    <div class="advantage-card">
+      <div class="adv-icon">🎯</div>
+      <div class="adv-title">Precision at Scale</div>
+      <div class="adv-desc">Deterministic IDs from 4.5B streams across 13+ signal types. 5,000+ publisher inputs. Real first-party data, not modeled proxies.</div>
+    </div>
+    <div class="advantage-card">
+      <div class="adv-icon">📈</div>
+      <div class="adv-title">Measurable Impact</div>
+      <div class="adv-desc">ROAS/CPA optimization with Neuro-KPI measurement built-in. Outcome guarantees where competitors only promise viewability.</div>
+    </div>
+    <div class="advantage-card">
+      <div class="adv-icon">🔒</div>
+      <div class="adv-title">Future-Proof</div>
+      <div class="adv-desc">Direct audience relationship ownership survives cookie deprecation. First-party signals + contextual hybrid model ready for any privacy regime.</div>
+    </div>
+  </div>
+
+  <!-- Market opportunity math -->
+  <div class="card mb-32">
+    <div class="label mb-16">Market Opportunity Math</div>
+    <div class="grid-4">
+      <div style="text-align:center;">
+        <div class="stat-num" style="font-size:22px;">$600B+</div>
+        <div class="stat-label">Total Digital Ad Spend</div>
+      </div>
+      <div style="text-align:center;">
+        <div class="stat-num" style="font-size:22px;">$240B+</div>
+        <div class="stat-label">Open Web (SAM) — 40% of spend on independent publishers</div>
+      </div>
+      <div style="text-align:center;">
+        <div class="stat-num" style="font-size:22px;">$50B+</div>
+        <div class="stat-label">Premium Video & CTV (SOM)</div>
+      </div>
+      <div style="text-align:center;">
+        <div class="stat-num" style="font-size:22px;">$2.4B</div>
+        <div class="stat-label">New addressable revenue per 1% shift from Walled Gardens</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Competitive snapshot -->
+  <div class="label mb-16">Competitive Threat Snapshot</div>
+  <div style="overflow-x:auto;">
+    <table class="comp-table" style="background:var(--surface);border-radius:10px;overflow:hidden;">
+      <thead>
+        <tr>
+          <th>Competitor</th>
+          <th>Primary Model</th>
+          <th>Threat Level</th>
+          <th>Key Vulnerability</th>
+          <th>AP Counter</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="dot dot-teads dot"></span><strong class="c-teads">Teads</strong></td>
+          <td>Publisher SSP / Native Video</td>
+          <td><span class="badge badge-red">HIGH</span></td>
+          <td id="ov-vuln-teads">Stock −90%, S&P downgrade, 10% layoffs, Outbrain merger strain</td>
+          <td>Stability narrative + outcome guarantees</td>
+        </tr>
+        <tr>
+          <td><span class="dot dot-seedtag dot"></span><strong class="c-seedtag">Seedtag</strong></td>
+          <td>Contextual AI</td>
+          <td><span class="badge badge-amber">HIGH</span></td>
+          <td id="ov-vuln-seedtag">No audience data, context-only = limited personalization</td>
+          <td>Context + 1P Data hybrid = superior targeting</td>
+        </tr>
+        <tr>
+          <td><span class="dot dot-undertone dot"></span><strong class="c-undertone">Undertone/Perion</strong></td>
+          <td>High-Impact Formats</td>
+          <td><span class="badge badge-amber">MED</span></td>
+          <td id="ov-vuln-undertone">Perion One rebrand chaos, Hivestack friction, client confusion</td>
+          <td>Scale + outcomes vs views-based selling</td>
+        </tr>
+        <tr>
+          <td><span class="dot dot-gumgum dot"></span><strong class="c-gumgum">GumGum</strong></td>
+          <td>Contextual In-Image/Video</td>
+          <td><span class="badge badge-green">MED</span></td>
+          <td id="ov-vuln-gumgum">No audience data layer, in-image format fatigue</td>
+          <td>Native video storytelling + CTV + 1P data</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     TAB 2 · COMPETITORS
+════════════════════════════════════════════ -->
+<section class="section" id="tab-competitors">
+  <div class="section-title">Competitor Profiles</div>
+  <div class="section-sub">Deep-dive intelligence on primary competitive threats</div>
+
+  <div class="grid-2">
+
+    <!-- TEADS -->
+    <div class="competitor-card">
+      <div class="comp-header">
+        <div>
+          <div class="comp-name c-teads">Teads</div>
+          <div class="comp-tagline">Global SSP / Native Video · Outbrain merger (Oct 2024)</div>
+        </div>
+        <div class="threat-ring threat-high" id="threat-ring-teads">
+          <div class="t-num" id="threat-score-teads">9</div>
+          <div class="t-label">threat</div>
+        </div>
+      </div>
+      <div id="live-badge-teads"></div>
+
+      <div class="comp-section-label">⚠️ Financial Distress Signals</div>
+      <div style="background:rgba(211,47,47,0.06);border:1px solid rgba(211,47,47,0.2);border-radius:8px;padding:14px;margin-bottom:4px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;">
+          <div><span style="color:var(--red-light);font-weight:600;">Stock: −90%</span><br><span style="color:var(--text-dim);">$7.50 → $0.68</span></div>
+          <div><span style="color:var(--red-light);font-weight:600;">S&P Downgrade</span><br><span style="color:var(--text-dim);">Nov 2025</span></div>
+          <div><span style="color:var(--red-light);font-weight:600;">10% Workforce Cut</span><br><span style="color:var(--text-dim);">Dec 2025</span></div>
+          <div><span style="color:var(--red-light);font-weight:600;">−$24M FCF</span><br><span style="color:var(--text-dim);">Q3 negative free cash flow</span></div>
+        </div>
+        <div style="margin-top:10px;font-size:12px;color:var(--text-muted);">$40M targeted annual cost savings. Outbrain merger struggling with integration.</div>
+      </div>
+
+      <div class="comp-section-label">Strengths</div>
+      <div class="strength-bar"><div class="strength-bar-label">Publisher Reach</div><div class="strength-bar-track"><div class="strength-bar-fill dot-teads" style="width:92%;background:var(--teads)"></div></div><div class="strength-bar-val">92</div></div>
+      <div class="strength-bar"><div class="strength-bar-label">Brand Recognition</div><div class="strength-bar-track"><div class="strength-bar-fill" style="width:88%;background:var(--teads)"></div></div><div class="strength-bar-val">88</div></div>
+      <div class="strength-bar"><div class="strength-bar-label">Global Scale</div><div class="strength-bar-track"><div class="strength-bar-fill" style="width:85%;background:var(--teads)"></div></div><div class="strength-bar-val">85</div></div>
+      <div class="strength-bar"><div class="strength-bar-label">Financial Stability</div><div class="strength-bar-track"><div class="strength-bar-fill" style="width:18%;background:var(--teads)"></div></div><div class="strength-bar-val">18</div></div>
+
+      <div class="comp-section-label">Key Clients</div>
+      <div class="pill-list">
+        <span class="pill">Homes.com</span><span class="pill">Lavazza</span><span class="pill">Nissan</span>
+      </div>
+
+      <div class="comp-section-label">Key Partners</div>
+      <div class="pill-list">
+        <span class="pill">LG Ad Solutions (Exclusive CTV Native)</span><span class="pill">TCL</span><span class="pill">Google TV</span>
+      </div>
+
+      <div class="comp-section-label">AP Opportunity</div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.6;">Target at-risk accounts (Nissan, Lavazza). Lead with "stability audit." Counter their CTV pitch with Full-Funnel Integration. Probe: "Has your account support slowed down lately?"</div>
+    </div>
+
+    <!-- SEEDTAG -->
+    <div class="competitor-card">
+      <div class="comp-header">
+        <div>
+          <div class="comp-name c-seedtag">Seedtag</div>
+          <div class="comp-tagline">Contextual AI · €250M+ Advent International · 16 markets</div>
+        </div>
+        <div class="threat-ring threat-high" id="threat-ring-seedtag">
+          <div class="t-num" id="threat-score-seedtag">8</div>
+          <div class="t-label">threat</div>
+        </div>
+      </div>
+      <div id="live-badge-seedtag"></div>
+
+      <div class="comp-section-label">Recent Moves</div>
+      <div id="comp-recent-seedtag" style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:8px;">
+        Brian Gleason appointed CEO July 2025. 125+ new EMEA staff. Jan 2026: IRIS.TV partnership expanding contextual signals into CTV.
+      </div>
+
+      <div class="comp-section-label">Strengths</div>
+      <div class="strength-bar"><div class="strength-bar-label">Contextual AI</div><div class="strength-bar-track"><div class="strength-bar-fill" style="width:90%;background:var(--seedtag)"></div></div><div class="strength-bar-val">90</div></div>
+      <div class="strength-bar"><div class="strength-bar-label">VC Backing</div><div class="strength-bar-track"><div class="strength-bar-fill" style="width:82%;background:var(--seedtag)"></div></div><div class="strength-bar-val">82</div></div>
+      <div class="strength-bar"><div class="strength-bar-label">Agency Relationships</div><div class="strength-bar-track"><div class="strength-bar-fill" style="width:78%;background:var(--seedtag)"></div></div><div class="strength-bar-val">78</div></div>
+      <div class="strength-bar"><div class="strength-bar-label">1P Audience Data</div><div class="strength-bar-track"><div class="strength-bar-fill" style="width:12%;background:var(--seedtag)"></div></div><div class="strength-bar-val">12</div></div>
+
+      <div class="comp-section-label">Key Clients</div>
+      <div class="pill-list">
+        <span class="pill">Amazon</span><span class="pill">Nike</span><span class="pill">Meta</span><span class="pill">JLR</span><span class="pill">Toyota</span>
+      </div>
+
+      <div class="comp-section-label">Agency Ties</div>
+      <div class="pill-list">
+        <span class="pill">GroupM</span><span class="pill">OMG</span><span class="pill">Carat</span>
+      </div>
+
+      <div class="comp-section-label">Partners</div>
+      <div class="pill-list">
+        <span class="pill">IRIS.TV</span><span class="pill">Beachfront (SSP)</span><span class="pill">The Guardian</span>
+      </div>
+
+      <div class="comp-section-label">AP Opportunity</div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.6;">Attack "context-only" limit — no audience data = no personalization. Target automotive (Nissan, JLR) with outcome-based models. Counter their "Neuro" hype: ours drives outcomes, theirs drives relevance.</div>
+    </div>
+
+    <!-- UNDERTONE -->
+    <div class="competitor-card">
+      <div class="comp-header">
+        <div>
+          <div class="comp-name c-undertone">Undertone / Perion</div>
+          <div class="comp-tagline">High-Impact Formats · Becoming "Perion One" (Feb 2025)</div>
+        </div>
+        <div class="threat-ring threat-med" id="threat-ring-undertone">
+          <div class="t-num" id="threat-score-undertone">6</div>
+          <div class="t-label">threat</div>
+        </div>
+      </div>
+      <div id="live-badge-undertone"></div>
+
+      <div class="comp-section-label">⚠️ Internal Chaos Signal</div>
+      <div style="background:rgba(123,92,224,0.06);border:1px solid rgba(123,92,224,0.2);border-radius:8px;padding:12px;margin-bottom:4px;font-size:13px;color:var(--text-muted);line-height:1.5;">
+        Being absorbed into "Perion One" platform. Brand likely to fade. Hivestack (DOOH) merger creating operational friction. Core Undertone client base bought "Undertone Creative" — not "Perion Platform." Internal chaos expected Q1–Q2 2026.
+      </div>
+
+      <div class="comp-section-label">Strengths</div>
+      <div class="strength-bar"><div class="strength-bar-label">Creative Formats</div><div class="strength-bar-track"><div class="strength-bar-fill" style="width:85%;background:var(--undertone)"></div></div><div class="strength-bar-val">85</div></div>
+      <div class="strength-bar"><div class="strength-bar-label">Retail/CPG Relationships</div><div class="strength-bar-track"><div class="strength-bar-fill" style="width:72%;background:var(--undertone)"></div></div><div class="strength-bar-val">72</div></div>
+      <div class="strength-bar"><div class="strength-bar-label">Operational Stability</div><div class="strength-bar-track"><div class="strength-bar-fill" style="width:28%;background:var(--undertone)"></div></div><div class="strength-bar-val">28</div></div>
+      <div class="strength-bar"><div class="strength-bar-label">Global Scale</div><div class="strength-bar-track"><div class="strength-bar-fill" style="width:40%;background:var(--undertone)"></div></div><div class="strength-bar-val">40</div></div>
+
+      <div class="comp-section-label">Core Client Base</div>
+      <div class="pill-list">
+        <span class="pill">Retail</span><span class="pill">CPG</span><span class="pill">US-focused</span>
+      </div>
+
+      <div class="comp-section-label">AP Opportunity</div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.6;">Exploit Perion One rebrand confusion. Pivot from "Views" to "Sales." Position Dailymotion audience as premium video-first retail environment. Target their Retail accounts before they stabilize.</div>
+    </div>
+
+    <!-- GUMGUM -->
+    <div class="competitor-card">
+      <div class="comp-header">
+        <div>
+          <div class="comp-name c-gumgum">GumGum</div>
+          <div class="comp-tagline">Contextual In-Image / Video · MRC Accredited · #1 IPA Survey</div>
+        </div>
+        <div class="threat-ring threat-med" id="threat-ring-gumgum">
+          <div class="t-num" id="threat-score-gumgum">6</div>
+          <div class="t-label">threat</div>
+        </div>
+      </div>
+      <div id="live-badge-gumgum"></div>
+
+      <div class="comp-section-label">Recent Wins</div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:8px;">
+        #1 IPA Digital Media Owners Survey (91.8% satisfaction). Only independent ad tech with MRC accreditation for content-level contextual. Launching "Mindset Graph" (Context + Brand Lift) + "Attentive Lift." Expanding into multicultural and CTV.
+      </div>
+
+      <div class="comp-section-label">Strengths</div>
+      <div class="strength-bar"><div class="strength-bar-label">Brand Safety</div><div class="strength-bar-track"><div class="strength-bar-fill" style="width:91%;background:var(--gumgum)"></div></div><div class="strength-bar-val">91</div></div>
+      <div class="strength-bar"><div class="strength-bar-label">Agency Trust / NPS</div><div class="strength-bar-track"><div class="strength-bar-fill" style="width:88%;background:var(--gumgum)"></div></div><div class="strength-bar-val">88</div></div>
+      <div class="strength-bar"><div class="strength-bar-label">MRC Accreditation</div><div class="strength-bar-track"><div class="strength-bar-fill" style="width:95%;background:var(--gumgum)"></div></div><div class="strength-bar-val">95</div></div>
+      <div class="strength-bar"><div class="strength-bar-label">Audience Data Depth</div><div class="strength-bar-track"><div class="strength-bar-fill" style="width:15%;background:var(--gumgum)"></div></div><div class="strength-bar-val">15</div></div>
+
+      <div class="comp-section-label">Key Clients</div>
+      <div class="pill-list">
+        <span class="pill">Heineken (Global)</span><span class="pill">Fuse Media</span><span class="pill">On Device</span>
+      </div>
+
+      <div class="comp-section-label">AP Opportunity</div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.6;">Bypass agency gate — go direct to brands and show "intrusive in-image format" reality vs premium native video experience. Expose their data void: like Seedtag, they lack audience data. Lead with video storytelling and CTV.</div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     TAB 3 · BATTLE CARDS
+════════════════════════════════════════════ -->
+<section class="section" id="tab-battlecards">
+  <div class="section-title">Battle Cards</div>
+  <div class="section-sub">Objection handling, kill shots, and sales action plans for each competitor</div>
+
+  <!-- vs TEADS -->
+  <div class="battle-card">
+    <div class="battle-header">
+      <div class="dot dot-teads dot" style="width:12px;height:12px;"></div>
+      <div class="battle-vs">AP vs <span class="c-teads">Teads</span></div>
+      <span class="badge badge-red" style="margin-left:auto;">HIGH PRIORITY</span>
+    </div>
+    <div class="kill-shot-box">
+      <div class="kill-shot-label">⚡ Kill Shot</div>
+      <div class="kill-shot-text" id="killshot-teads">Pivot to ROAS — show our Neuro-Predictive engine drives better business outcomes, while Teads is cutting staff and managing merger chaos.</div>
+    </div>
+    <div class="battle-body">
+      <div class="battle-col">
+        <div class="battle-col-title">AP Advantages</div>
+        <div class="battle-item"><span class="battle-icon">✅</span>Neuro-KPI measurement — native, not bolted-on</div>
+        <div class="battle-item"><span class="battle-icon">✅</span>1P audience data + Video Graph precision</div>
+        <div class="battle-item"><span class="battle-icon">✅</span>Outcome guarantees (ROAS/CPA) vs impressions</div>
+        <div class="battle-item"><span class="battle-icon">✅</span>Stable ownership (Canal+ / Dailymotion infrastructure)</div>
+        <div class="battle-item"><span class="battle-icon">✅</span>Full-Funnel Integration vs single-format SSP</div>
+      </div>
+      <div class="battle-col">
+        <div class="battle-col-title">Sales Action Plan</div>
+        <div class="battle-item"><span class="battle-icon">▸</span>Run "stability audit" for at-risk Teads accounts (Nissan, Lavazza)</div>
+        <div class="battle-item"><span class="battle-icon">▸</span>Counter their CTV pitch with SmartReach Full-Funnel deck</div>
+        <div class="battle-item"><span class="battle-icon">▸</span>Probe: "Has your account support slowed down lately?"</div>
+        <div class="battle-item"><span class="battle-icon">▸</span>Lead with ROAS case study, not format story</div>
+        <div class="battle-item"><span class="battle-icon">▸</span>Reference financial distress (stock −90%) to procurement</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- vs SEEDTAG -->
+  <div class="battle-card">
+    <div class="battle-header">
+      <div class="dot dot-seedtag dot" style="width:12px;height:12px;"></div>
+      <div class="battle-vs">AP vs <span class="c-seedtag">Seedtag</span></div>
+      <span class="badge badge-red" style="margin-left:auto;">HIGH PRIORITY</span>
+    </div>
+    <div class="kill-shot-box">
+      <div class="kill-shot-label">⚡ Kill Shot</div>
+      <div class="kill-shot-text" id="killshot-seedtag">Sell Context + Data: our 1P Video Graph adds the audience precision that Seedtag's context-only model structurally cannot deliver.</div>
+    </div>
+    <div class="battle-body">
+      <div class="battle-col">
+        <div class="battle-col-title">AP Advantages</div>
+        <div class="battle-item"><span class="battle-icon">✅</span>1P audience data layered ON TOP of contextual signals</div>
+        <div class="battle-item"><span class="battle-icon">✅</span>Outcome-based pricing (ROAS/CPA) vs contextual CPM</div>
+        <div class="battle-item"><span class="battle-icon">✅</span>Neuro-KPI = outcomes, not just relevance</div>
+        <div class="battle-item"><span class="battle-icon">✅</span>4-region global scale vs 16 markets</div>
+        <div class="battle-item"><span class="battle-icon">✅</span>CTV activation via SmartReach — Seedtag CTV is nascent</div>
+      </div>
+      <div class="battle-col">
+        <div class="battle-col-title">Sales Action Plan</div>
+        <div class="battle-item"><span class="battle-icon">▸</span>Attack "context-only" ceiling: no audience = no personalization at scale</div>
+        <div class="battle-item"><span class="battle-icon">▸</span>Target automotive vertical (Nissan, JLR) with AP outcome model</div>
+        <div class="battle-item"><span class="battle-icon">▸</span>Counter "Neuro" hype: ask "what business outcome does it optimize?"</div>
+        <div class="battle-item"><span class="battle-icon">▸</span>Propose head-to-head pilot: contextual-only vs Context + 1P Data</div>
+        <div class="battle-item"><span class="battle-icon">▸</span>Target GroupM/OMG contacts with audience data differentiation story</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- vs UNDERTONE -->
+  <div class="battle-card">
+    <div class="battle-header">
+      <div class="dot dot-undertone dot" style="width:12px;height:12px;"></div>
+      <div class="battle-vs">AP vs <span class="c-undertone">Undertone / Perion</span></div>
+      <span class="badge badge-amber" style="margin-left:auto;">MED PRIORITY</span>
+    </div>
+    <div class="kill-shot-box">
+      <div class="kill-shot-label">⚡ Kill Shot</div>
+      <div class="kill-shot-text" id="killshot-undertone">Sell Scale & Science: high-impact formats plus algorithmic scale — while Undertone clients are confused about what "Perion One" even is.</div>
+    </div>
+    <div class="battle-body">
+      <div class="battle-col">
+        <div class="battle-col-title">AP Advantages</div>
+        <div class="battle-item"><span class="battle-icon">✅</span>Clear brand identity vs Perion One rebrand confusion</div>
+        <div class="battle-item"><span class="battle-icon">✅</span>Business outcomes vs "Views" metric selling</div>
+        <div class="battle-item"><span class="battle-icon">✅</span>Premium video-first Dailymotion supply for retail</div>
+        <div class="battle-item"><span class="battle-icon">✅</span>Algorithmic scale vs format-driven approach</div>
+        <div class="battle-item"><span class="battle-icon">✅</span>Operational stability vs Hivestack integration friction</div>
+      </div>
+      <div class="battle-col">
+        <div class="battle-col-title">Sales Action Plan</div>
+        <div class="battle-item"><span class="battle-icon">▸</span>Exploit Q1–Q2 2026 Perion One internal chaos window</div>
+        <div class="battle-item"><span class="battle-icon">▸</span>Ask "Are you still working with the same Undertone team?" to surface disruption</div>
+        <div class="battle-item"><span class="battle-icon">▸</span>Pivot from creative format story → business outcome story</div>
+        <div class="battle-item"><span class="battle-icon">▸</span>Target their Retail/CPG accounts before they stabilize</div>
+        <div class="battle-item"><span class="battle-icon">▸</span>Position Dailymotion supply as premium video-first retail environment</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- vs GUMGUM -->
+  <div class="battle-card">
+    <div class="battle-header">
+      <div class="dot dot-gumgum dot" style="width:12px;height:12px;"></div>
+      <div class="battle-vs">AP vs <span class="c-gumgum">GumGum</span></div>
+      <span class="badge badge-green" style="margin-left:auto;">MED PRIORITY</span>
+    </div>
+    <div class="kill-shot-box">
+      <div class="kill-shot-label">⚡ Kill Shot</div>
+      <div class="kill-shot-text" id="killshot-gumgum">Sell Video-First storytelling via premium CTV & instream — while GumGum's in-image format is a banner-era solution with a contextual rebrand.</div>
+    </div>
+    <div class="battle-body">
+      <div class="battle-col">
+        <div class="battle-col-title">AP Advantages</div>
+        <div class="battle-item"><span class="battle-icon">✅</span>Premium OLV + CTV vs in-image / in-video contextual</div>
+        <div class="battle-item"><span class="battle-icon">✅</span>1P audience data — GumGum has zero audience layer</div>
+        <div class="battle-item"><span class="battle-icon">✅</span>Neuro-KPI outcome measurement vs attention metrics only</div>
+        <div class="battle-item"><span class="battle-icon">✅</span>Native video as premium UX vs intrusive in-image</div>
+        <div class="battle-item"><span class="battle-icon">✅</span>Global scale (4 regions) vs US + limited international</div>
+      </div>
+      <div class="battle-col">
+        <div class="battle-col-title">Sales Action Plan</div>
+        <div class="battle-item"><span class="battle-icon">▸</span>Bypass agency gate — go direct to brands, expose format UX reality</div>
+        <div class="battle-item"><span class="battle-icon">▸</span>Show brand safety via Dailymotion premium supply (GumGum strength, match it)</div>
+        <div class="battle-item"><span class="battle-icon">▸</span>Pitch Native Video as premium UX vs intrusive in-image disruption</div>
+        <div class="battle-item"><span class="battle-icon">▸</span>Expose data void: "Where is your audience data coming from?"</div>
+        <div class="battle-item"><span class="battle-icon">▸</span>Target Heineken-style global brands with multicultural + CTV story</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     TAB 4 · TECH COMPARISON
+════════════════════════════════════════════ -->
+<section class="section" id="tab-tech">
+  <div class="section-title">Technology & Feature Comparison</div>
+  <div class="section-sub">Capability audit across the competitive set — Q2 2026</div>
+
+  <div style="overflow-x:auto;">
+    <table class="comp-table" style="background:var(--surface);border-radius:10px;overflow:hidden;min-width:800px;">
+      <thead>
+        <tr>
+          <th style="min-width:220px;">Feature / Capability</th>
+          <th style="color:var(--ap);">Audience Path</th>
+          <th style="color:var(--teads);">Teads</th>
+          <th style="color:var(--seedtag);">Seedtag</th>
+          <th style="color:var(--undertone);">Undertone</th>
+          <th style="color:var(--gumgum);">GumGum</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="feature-highlight">
+          <td><strong>Neuro-KPI Measurement</strong></td>
+          <td><span class="badge badge-gold">Native</span></td>
+          <td><span style="color:var(--text-dim);font-size:12px;">None</span></td>
+          <td><span class="partial">Partial</span></td>
+          <td><span style="color:var(--text-dim);font-size:12px;">None</span></td>
+          <td><span style="color:var(--text-dim);font-size:12px;">None</span></td>
+        </tr>
+        <tr class="feature-highlight">
+          <td><strong>Predictive Outcome Engine (ROAS)</strong></td>
+          <td><span class="badge badge-gold">Advanced</span></td>
+          <td><span class="partial">Basic</span></td>
+          <td><span style="color:var(--text-dim);font-size:12px;">None</span></td>
+          <td><span style="color:var(--text-dim);font-size:12px;">None</span></td>
+          <td><span style="color:var(--text-dim);font-size:12px;">None</span></td>
+        </tr>
+        <tr>
+          <td>1st Party Audience Data</td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="partial">Limited</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td>Contextual Targeting</td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="badge badge-green" style="font-size:10px;">Native AI</span></td>
+          <td><span class="partial">Basic</span></td>
+          <td><span class="badge badge-blue" style="font-size:10px;">MRC Accr.</span></td>
+        </tr>
+        <tr>
+          <td>CTV / Connected TV</td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="partial">Nascent</span></td>
+          <td><span class="partial">Limited</span></td>
+          <td><span class="partial">Growing</span></td>
+        </tr>
+        <tr>
+          <td>Multi-DSP Activation</td>
+          <td><span class="check">✓</span> DV360/TTD/Xandr/Equativ</td>
+          <td><span class="partial">Partial</span></td>
+          <td><span class="partial">Partial</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="partial">Limited</span></td>
+        </tr>
+        <tr class="feature-highlight">
+          <td><strong>Supply Transparency</strong></td>
+          <td><span class="badge badge-gold">High — direct paths, no hidden fees</span></td>
+          <td><span class="partial">Medium</span></td>
+          <td><span class="partial">Medium</span></td>
+          <td><span class="partial">Medium</span></td>
+          <td><span class="partial">Medium</span></td>
+        </tr>
+        <tr class="feature-highlight">
+          <td><strong>Custom Algorithm (tailored bidding)</strong></td>
+          <td><span class="badge badge-gold">Yes</span></td>
+          <td><span style="color:var(--red-light);">No</span></td>
+          <td><span style="color:var(--red-light);">No</span></td>
+          <td><span style="color:var(--red-light);">No</span></td>
+          <td><span class="partial">Limited</span></td>
+        </tr>
+        <tr>
+          <td>Outcome-Based Pricing (CPA/ROAS)</td>
+          <td><span class="check">✓</span></td>
+          <td><span class="partial">Emerging</span></td>
+          <td><span class="partial">Limited</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td>Brand Safety (GARM aligned)</td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span> MRC</td>
+        </tr>
+        <tr>
+          <td>Audience Mirrors / Lookalike</td>
+          <td><span class="badge badge-gold">Native (Mirrors)</span></td>
+          <td><span class="partial">Basic</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td>Privacy-Safe (Cookieless)</td>
+          <td><span class="check">✓</span></td>
+          <td><span class="partial">In progress</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="partial">Partial</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>High-Impact Creative Formats</td>
+          <td><span class="partial">Selective</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="partial">Partial</span></td>
+          <td><span class="badge badge-amber" style="font-size:10px;">Core Product</span></td>
+          <td><span class="partial">In-image focus</span></td>
+        </tr>
+        <tr class="feature-highlight">
+          <td><strong>Global Reach (Regions)</strong></td>
+          <td><span class="badge badge-gold">4 regions — US/EMEA/APAC/LATAM</span></td>
+          <td>50+ markets</td>
+          <td>16 markets</td>
+          <td>US-focused</td>
+          <td>US + limited intl</td>
+        </tr>
+        <tr>
+          <td>DOOH / OOH</td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="check">✓</span> Hivestack</td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top:16px;display:flex;gap:20px;flex-wrap:wrap;">
+    <span style="font-size:12px;color:var(--text-dim);">🟡 <strong style="color:var(--gold);">Highlighted rows</strong> = AP unique advantages</span>
+    <span style="font-size:12px;color:var(--text-dim);">✓ = Full capability  ✗ = Not available  Partial = Limited/emerging</span>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     TAB 5 · PRICING & GTM
+════════════════════════════════════════════ -->
+<section class="section" id="tab-pricing">
+  <div class="section-title">AP Pricing Models & Go-to-Market</div>
+  <div class="section-sub">Three commercialization approaches + GTM segmentation</div>
+
+  <div class="label mb-16">AP Pricing Models</div>
+  <div class="grid-3 mb-32">
+
+    <div class="pricing-card">
+      <div class="pricing-name">Outcome-Based<br><span style="font-size:13px;color:var(--text-muted);">CPA / ROAS</span></div>
+      <div class="pricing-desc">Zero risk for the client. Pay only for results. All media, data, and tech costs bundled into the outcome price.</div>
+      <ul class="pricing-features">
+        <li><span>▸</span>Zero financial risk for client</li>
+        <li><span>▸</span>Pay only for measurable results</li>
+        <li><span>▸</span>All media + data + tech included</li>
+        <li><span>▸</span>Dynamic optimization by AP algorithms</li>
+        <li><span>▸</span>Neuro-KPI integrated measurement</li>
+      </ul>
+      <div class="pricing-best">Best for: Mid-Market & Performance Brands</div>
+    </div>
+
+    <div class="pricing-card featured">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+        <div class="pricing-name">Tech Fee SaaS<br><span style="font-size:13px;color:var(--text-muted);">% of Media</span></div>
+        <span class="badge badge-gold">RECOMMENDED</span>
+      </div>
+      <div class="pricing-desc">Full transparency on media clearing prices. Fixed percentage fee for Tech + Data layer. Client retains all data ownership.</div>
+      <ul class="pricing-features">
+        <li><span>▸</span>Full media cost transparency</li>
+        <li><span>▸</span>Fixed % fee for Tech + Data</li>
+        <li><span>▸</span>Client retains data ownership</li>
+        <li><span>▸</span>Scales with media investment</li>
+        <li><span>▸</span>Clean for agency fee structures</li>
+      </ul>
+      <div class="pricing-best">Best for: Enterprise & Agency Partners</div>
+    </div>
+
+    <div class="pricing-card">
+      <div class="pricing-name">Guaranteed<br><span style="font-size:13px;color:var(--text-muted);">Fixed vCPM</span></div>
+      <div class="pricing-desc">Guaranteed viewability and completion rates in 100% brand safe environments with high-impact formats.</div>
+      <ul class="pricing-features">
+        <li><span>▸</span>Guaranteed viewability + completions</li>
+        <li><span>▸</span>100% brand safe environments</li>
+        <li><span>▸</span>High-impact premium formats</li>
+        <li><span>▸</span>Fixed CPM — easy to budget</li>
+        <li><span>▸</span>Dailymotion premium supply</li>
+      </ul>
+      <div class="pricing-best">Best for: Brand Awareness Campaigns</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="label mb-16">Go-to-Market Segments</div>
+  <div class="grid-3 mb-32">
+    <div class="card">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">Segment 1</div>
+      <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--cream);margin-bottom:8px;">Enterprise Direct</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:2px;"><strong style="color:var(--cream);">Target:</strong> Fortune 500 brands</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:2px;"><strong style="color:var(--cream);">Cycle:</strong> 6–9 months</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:2px;"><strong style="color:var(--cream);">Level:</strong> CMO / CTO</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:2px;"><strong style="color:var(--cream);">Structure:</strong> Multi-year SaaS + media</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:8px;line-height:1.5;">Consultative approach. Deep solution design. Executive sponsorship required.</div>
+    </div>
+    <div class="card card-gold">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">Segment 2 — Priority</div>
+      <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--cream);margin-bottom:8px;">Agency Partners (HoldCos)</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:2px;"><strong style="color:var(--cream);">Target:</strong> WPP, Publicis, Omnicom, IPG, Dentsu</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:2px;"><strong style="color:var(--cream);">Structure:</strong> Upfront commitments / MSAs</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:2px;"><strong style="color:var(--cream);">Support:</strong> Dedicated agency leads</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:8px;line-height:1.5;">Agency-wide training programs. Preferred vendor status. Volume-based incentives.</div>
+    </div>
+    <div class="card">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">Segment 3</div>
+      <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--cream);margin-bottom:8px;">Mid-Market (Growth / DTC)</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:2px;"><strong style="color:var(--cream);">Target:</strong> Growth brands, DTC, challenger brands</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:2px;"><strong style="color:var(--cream);">Cycle:</strong> 1–3 months</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:2px;"><strong style="color:var(--cream);">Structure:</strong> Outcome-based, reseller partners</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:8px;line-height:1.5;">Tech-led onboarding. Self-serve where possible. Performance-first pitch.</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="label mb-16">Competitive Pricing Benchmarks</div>
+  <div style="overflow-x:auto;">
+    <table class="comp-table" style="background:var(--surface);border-radius:10px;overflow:hidden;min-width:700px;">
+      <thead>
+        <tr>
+          <th>Competitor</th>
+          <th>Primary Pricing Model</th>
+          <th>Typical CPM Range</th>
+          <th>Outcome Pricing</th>
+          <th>AP Positioning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="c-teads"><strong>Teads</strong></td>
+          <td>vCPM / CPM</td>
+          <td>$8–$22 outstream</td>
+          <td><span class="partial">Emerging</span></td>
+          <td>Offer ROAS guarantee to undercut CPM battle</td>
+        </tr>
+        <tr>
+          <td class="c-seedtag"><strong>Seedtag</strong></td>
+          <td>CPM (contextual premium)</td>
+          <td>$12–$30</td>
+          <td><span class="cross">✗</span></td>
+          <td>Same or lower CPM + audience precision layer</td>
+        </tr>
+        <tr>
+          <td class="c-undertone"><strong>Undertone</strong></td>
+          <td>CPM (high-impact premium)</td>
+          <td>$20–$60 high-impact</td>
+          <td><span class="cross">✗</span></td>
+          <td>Comparable CPM with proven business outcomes</td>
+        </tr>
+        <tr>
+          <td class="c-gumgum"><strong>GumGum</strong></td>
+          <td>CPM (contextual)</td>
+          <td>$8–$18</td>
+          <td><span class="cross">✗</span></td>
+          <td>Premium OLV/CTV at comparable CPM + data layer</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     TAB 6 · NEWS
+════════════════════════════════════════════ -->
+<section class="section" id="tab-news">
+  <div class="section-title">Competitive Intelligence Feed</div>
+  <div class="section-sub">Tracked news and market moves — Q3 2025 through Q2 2026</div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="teads" style="--fc:var(--teads);">Teads</button>
+    <button class="filter-btn" data-filter="seedtag" style="--fc:var(--seedtag);">Seedtag</button>
+    <button class="filter-btn" data-filter="undertone" style="--fc:var(--undertone);">Undertone</button>
+    <button class="filter-btn" data-filter="gumgum" style="--fc:var(--gumgum);">GumGum</button>
+    <button class="filter-btn" data-filter="other">Audience Path</button>
+  </div>
+
+  <div id="news-list">
+
+    <div class="news-item" data-company="other">
+      <div class="news-date">Nov 2025</div>
+      <div class="news-dot" style="background:var(--gold)"></div>
+      <div class="news-content">
+        <div class="news-title">Audience Path Launches as Dailymotion's AI-Powered Audience Intelligence Arm</div>
+        <div class="news-body">Official launch November 5, 2025. Positioned as the US Innovation Lab within the Dailymotion / Canal+ ecosystem — bringing AI-powered audience intelligence, Mirrors, SmartReach, RAY, and Neurons to the programmatic market.</div>
+      </div>
+    </div>
+
+    <div class="news-item" data-company="seedtag">
+      <div class="news-date">Jan 2026</div>
+      <div class="news-dot" style="background:var(--seedtag)"></div>
+      <div class="news-content">
+        <div class="news-title">Seedtag Partners with IRIS.TV to Expand CTV Contextual Signals</div>
+        <div class="news-body">Partnership expands Seedtag's Liz contextual AI into connected TV environments via IRIS.TV's content data. Signals Seedtag's push to compete in CTV — a space where AP's SmartReach has structural advantages.</div>
+      </div>
+    </div>
+
+    <div class="news-item" data-company="teads">
+      <div class="news-date">Dec 2025</div>
+      <div class="news-dot" style="background:var(--teads)"></div>
+      <div class="news-content">
+        <div class="news-title">Teads Announces 10% Workforce Reduction Targeting $40M Annual Savings</div>
+        <div class="news-body">Significant headcount reduction across Teads/Outbrain combined entity. $40M targeted annual cost savings signal deep financial pressure. Negative free cash flow of $24M in Q3 2025. Account disruption window is open.</div>
+      </div>
+    </div>
+
+    <div class="news-item" data-company="teads">
+      <div class="news-date">Nov 2025</div>
+      <div class="news-dot" style="background:var(--teads)"></div>
+      <div class="news-content">
+        <div class="news-title">S&P Global Downgrades Teads/Outbrain Credit Rating Amid Financial Distress</div>
+        <div class="news-body">S&P downgrade signals structural financial risk. Stock has declined approximately 90% from highs ($7.50 → $0.68). Outbrain merger integration struggling. Use as procurement-level proof of vendor risk in competitive displacement conversations.</div>
+      </div>
+    </div>
+
+    <div class="news-item" data-company="seedtag">
+      <div class="news-date">Jul 2025</div>
+      <div class="news-dot" style="background:var(--seedtag)"></div>
+      <div class="news-content">
+        <div class="news-title">Seedtag Appoints Brian Gleason as CEO to Drive Global Expansion</div>
+        <div class="news-body">Industry veteran Brian Gleason takes the helm. Signals aggressive growth phase backed by €250M+ Advent International funding. 125+ new EMEA hires accelerating. Seedtag is in build mode — expect increased competition in EMEA agency accounts.</div>
+      </div>
+    </div>
+
+    <div class="news-item" data-company="undertone">
+      <div class="news-date">Feb 2025</div>
+      <div class="news-dot" style="background:var(--undertone)"></div>
+      <div class="news-content">
+        <div class="news-title">Undertone Being Absorbed into "Perion One" Unified Platform</div>
+        <div class="news-body">Perion Network consolidating Undertone, Hivestack (DOOH), and other assets into single "Perion One" brand. Creates significant client confusion — Undertone loyalists did not sign up for a DOOH platform. Displacement window Q1–Q2 2026.</div>
+      </div>
+    </div>
+
+    <div class="news-item" data-company="gumgum">
+      <div class="news-date">Q4 2025</div>
+      <div class="news-dot" style="background:var(--gumgum)"></div>
+      <div class="news-content">
+        <div class="news-title">GumGum Ranked #1 IPA Digital Media Owners Survey (91.8% Satisfaction)</div>
+        <div class="news-body">Strong signal of agency trust and relationship depth. GumGum also announced MRC accreditation for content-level contextual — only independent ad tech with this credential. Launching Mindset Graph and Attentive Lift measurement products.</div>
+      </div>
+    </div>
+
+    <div class="news-item" data-company="teads">
+      <div class="news-date">Oct 2024</div>
+      <div class="news-dot" style="background:var(--teads)"></div>
+      <div class="news-content">
+        <div class="news-title">Outbrain Completes Teads Acquisition — Merger Integration Begins</div>
+        <div class="news-body">$1B+ deal closes. Combined entity faces integration of two large, complex tech stacks. LG Ad Solutions exclusive CTV Native partnership and TCL/Google TV partnerships remain Teads-side assets. Watch for churn as integration drags.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     TAB 7 · SWOT
+════════════════════════════════════════════ -->
+<section class="section" id="tab-swot">
+  <div class="section-title">AP SWOT Analysis</div>
+  <div class="section-sub">Internal assessment — Audience Path competitive position Q2 2026</div>
+
+  <div class="swot-grid">
+    <div class="swot-cell swot-cell-s">
+      <div class="swot-head" style="color:#43a047;">Strengths</div>
+      <div class="swot-item" style="color:#43a047;">Neuro-KPI measurement — unique, native capability</div>
+      <div class="swot-item" style="color:#43a047;">1P audience data + Video Graph (4.5B streams, 13+ signal types)</div>
+      <div class="swot-item" style="color:#43a047;">Multi-DSP activation via SmartReach (DV360/TTD/Xandr/Equativ)</div>
+      <div class="swot-item" style="color:#43a047;">Outcome-based pricing — built for performance marketers</div>
+      <div class="swot-item" style="color:#43a047;">Dailymotion parent — 5,000+ premium publishers, Canal+ infrastructure</div>
+      <div class="swot-item" style="color:#43a047;">Supply transparency — direct paths, no hidden fees</div>
+      <div class="swot-item" style="color:#43a047;">Custom bidding algorithms per client</div>
+      <div class="swot-item" style="color:#43a047;">4-region global reach via Dailymotion infrastructure</div>
+    </div>
+    <div class="swot-cell swot-cell-w">
+      <div class="swot-head" style="color:#ef5350;">Weaknesses</div>
+      <div class="swot-item" style="color:#ef5350;">Brand awareness — launched Nov 2025, relatively unknown</div>
+      <div class="swot-item" style="color:#ef5350;">Case study library thin — need referenceable wins fast</div>
+      <div class="swot-item" style="color:#ef5350;">Sales team ramp — new market requires trained reps</div>
+      <div class="swot-item" style="color:#ef5350;">Neuro whitepaper not yet published — hard to validate claims externally</div>
+      <div class="swot-item" style="color:#ef5350;">High-impact creative formats less developed vs Undertone</div>
+      <div class="swot-item" style="color:#ef5350;">Agency preferred vendor status not yet established at HoldCos</div>
+      <div class="swot-item" style="color:#ef5350;">Limited US brand safety accreditation vs GumGum MRC</div>
+    </div>
+    <div class="swot-cell swot-cell-o">
+      <div class="swot-head" style="color:var(--gold);">Opportunities</div>
+      <div class="swot-item" style="color:var(--gold-light);">Teads financial distress — displace at-risk accounts (Nissan, Lavazza)</div>
+      <div class="swot-item" style="color:var(--gold-light);">Undertone/Perion confusion — displace Retail/CPG accounts Q1–Q2 2026</div>
+      <div class="swot-item" style="color:var(--gold-light);">Cookie deprecation — 1P data strategy is the post-cookie answer</div>
+      <div class="swot-item" style="color:var(--gold-light);">Walled garden fatigue — 1% shift = $2.4B new addressable revenue</div>
+      <div class="swot-item" style="color:var(--gold-light);">APAC $604B by 2030 — mobile-first video is underpenetrated</div>
+      <div class="swot-item" style="color:var(--gold-light);">HoldCo MSA opportunity — secure preferred vendor status at 5 HoldCos</div>
+      <div class="swot-item" style="color:var(--gold-light);">State of Open Web report — thought leadership to establish credibility</div>
+      <div class="swot-item" style="color:var(--gold-light);">CTV growth — all competitors except Teads are nascent here</div>
+    </div>
+    <div class="swot-cell swot-cell-t">
+      <div class="swot-head" style="color:#9575cd;">Threats</div>
+      <div class="swot-item" style="color:#9575cd;">CPM price war initiated by Teads / Seedtag to protect share</div>
+      <div class="swot-item" style="color:#9575cd;">Seedtag aggressive EMEA expansion with €250M+ war chest</div>
+      <div class="swot-item" style="color:#9575cd;">GumGum agency trust / NPS advantage hard to overcome quickly</div>
+      <div class="swot-item" style="color:#9575cd;">Economic slowdown — performance budgets cut first, brand second</div>
+      <div class="swot-item" style="color:#9575cd;">Additional privacy regulation (GDPR expansion, US state laws)</div>
+      <div class="swot-item" style="color:#9575cd;">Google/Meta walled garden share growing — less open web budget</div>
+      <div class="swot-item" style="color:#9575cd;">Technology copycats — competitors adopting "Neuro" language</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     TAB 8 · STRATEGY & REGIONAL
+════════════════════════════════════════════ -->
+<section class="section" id="tab-strategy">
+  <div class="section-title">Strategy & Regional</div>
+  <div class="section-sub">Go-to-market priorities, risk assessment, and 90-day execution plan</div>
+
+  <!-- REGIONAL MARKET ANALYSIS -->
+  <div class="label mb-16">Regional Market Analysis</div>
+  <div class="grid-2 mb-32">
+
+    <div class="region-card">
+      <div class="region-flag">🇺🇸</div>
+      <div class="region-name">United States</div>
+      <div class="region-market">$50B+</div>
+      <div class="region-market-label">Premium Video & CTV SOM</div>
+      <div class="region-item"><strong>Challenge:</strong> Walled Garden saturation (60%+ spend), signal loss, trust deficit</div>
+      <div class="region-item"><strong>Strategy:</strong> "Safe Harbor" positioning · Video-First Entry · Outcome Guarantee</div>
+      <div class="region-item"><strong>Primary objective:</strong> Capture "Test & Learn" budgets from agencies fleeing Teads/Undertone disruption</div>
+      <div class="region-item" style="margin-top:8px;"><strong>Key competitors:</strong> Teads, Seedtag, GumGum, Undertone</div>
+    </div>
+
+    <div class="region-card">
+      <div class="region-flag">🇪🇺</div>
+      <div class="region-name">EMEA</div>
+      <div class="region-market">$153B</div>
+      <div class="region-market-label">Projected by 2030</div>
+      <div class="region-item"><strong>Challenge:</strong> GDPR maturity, publisher fragmentation, brand safety first-culture</div>
+      <div class="region-item"><strong>Strategy:</strong> Lead with compliance · Local partnerships via Dailymotion · Contextual + data hybrid</div>
+      <div class="region-item"><strong>Key competitors:</strong> Azerion, smartclip, Teads, Seedtag, TwentyThree</div>
+      <div class="region-item" style="margin-top:8px;"><strong>AP advantage:</strong> Dailymotion native EMEA supply + Canal+ premium publisher relationships</div>
+    </div>
+
+    <div class="region-card">
+      <div class="region-flag">🌏</div>
+      <div class="region-name">APAC</div>
+      <div class="region-market">$604B</div>
+      <div class="region-market-label">by 2030 (3× growth from $210B in 2025)</div>
+      <div class="region-item"><strong>Challenge:</strong> Mobile-first (80%+), highly diverse ecosystem, fragmented platforms</div>
+      <div class="region-item"><strong>Strategy:</strong> Mobile-first video · Local platform partnerships (WeChat, LINE, Kakao) · E-commerce tie-in · Deep localization</div>
+      <div class="region-item"><strong>Key competitors:</strong> SelectMedia, FreakOut, FreeWheel + Innity</div>
+      <div class="region-item" style="margin-top:8px;"><strong>Opportunity:</strong> Largest growth region globally — early mover advantage</div>
+    </div>
+
+    <div class="region-card">
+      <div class="region-flag">🌎</div>
+      <div class="region-name">LATAM</div>
+      <div class="region-market">High Growth</div>
+      <div class="region-market-label">Brazil · Mexico · Argentina · Colombia</div>
+      <div class="region-item"><strong>Challenge:</strong> Mobile-first adoption, currency volatility, fragmented agency landscape</div>
+      <div class="region-item"><strong>Strategy:</strong> CPA/ROAS pricing · Local agency partnerships · Spanish + Portuguese localization</div>
+      <div class="region-item"><strong>Key competitors:</strong> Adsmovil, Teads (12 LATAM markets), regional agencies</div>
+      <div class="region-item" style="margin-top:8px;"><strong>AP angle:</strong> US Hispanic audience synergy — bridge LATAM and US multicultural buyers</div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- MARKET OPPORTUNITY -->
+  <div class="label mb-16">Market Opportunity Summary</div>
+  <div class="grid-4 mb-32">
+    <div class="stat-box">
+      <div class="stat-num">$600B+</div>
+      <div class="stat-label">Total Digital Ad Spend</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">$240B+</div>
+      <div class="stat-label">Open Web (SAM)<br>40% on independent publishers</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">$50B+</div>
+      <div class="stat-label">Premium Video & CTV (SOM)<br>where AP competes directly</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">$2.4B</div>
+      <div class="stat-label">New addressable per 1% shift from Walled Gardens</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- RISK ASSESSMENT -->
+  <div class="label mb-16">Risk Assessment</div>
+  <div class="grid-2 mb-32">
+
+    <div class="risk-card high">
+      <div class="risk-type">Competitive Risk — HIGH</div>
+      <div class="risk-title">CPM Price War</div>
+      <div class="risk-desc">Teads and Seedtag may initiate CPM price war to defend market share against AP's entry. Race to the bottom would erode margins and commoditize the space.</div>
+      <div class="risk-mitigation">Refuse CPM battle entirely. Pivot every conversation to ROAS / Outcome Guarantees. Let them compete on CPM — we compete on business results.</div>
+    </div>
+
+    <div class="risk-card high">
+      <div class="risk-type">Technology Risk — HIGH</div>
+      <div class="risk-title">Cookie Deprecation & Privacy Laws</div>
+      <div class="risk-desc">Accelerating privacy regulation (GDPR, CCPA, US state laws) and ongoing third-party cookie deprecation threaten traditional targeting approaches across the industry.</div>
+      <div class="risk-mitigation">Accelerate Neuro-Contextual adoption. Secure 1P data integrations now. Our 1P signal architecture is the competitive moat in a cookieless world.</div>
+    </div>
+
+    <div class="risk-card med">
+      <div class="risk-type">Market Risk — MEDIUM</div>
+      <div class="risk-title">Economic Slowdown Slashing Budgets</div>
+      <div class="risk-desc">Macro uncertainty could compress digital ad spend. Performance budgets typically cut first, then brand — but outcome-based models are more resilient than CPM-based.</div>
+      <div class="risk-mitigation">Focus on recession-proof verticals (pharma, CPG staples, utilities). Lean into performance-based pricing — clients pay for results, reducing budget risk perception.</div>
+    </div>
+
+    <div class="risk-card med">
+      <div class="risk-type">Execution Risk — MEDIUM</div>
+      <div class="risk-title">Sales Ramp-Up Too Slow</div>
+      <div class="risk-desc">New market entry requires trained sellers who understand AP's unique value prop. Generic sales motions will not work against entrenched competitors with deep agency relationships.</div>
+      <div class="risk-mitigation">Standardized Sales Playbook — done. 2-week bootcamp mandatory for all new hires. Hire agency leads with existing HoldCo relationships at WPP/Publicis/Omnicom.</div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- 90-DAY ACTION PLAN -->
+  <div class="label mb-16">90-Day Action Plan</div>
+  <div class="grid-3 mb-32">
+
+    <div class="phase-card">
+      <div class="phase-num">1</div>
+      <div class="phase-label">Month 1</div>
+      <div class="phase-title">FOUNDATION</div>
+      <div class="phase-item">Finalize Neuro-KPI whitepaper — external validation of core differentiator</div>
+      <div class="phase-item">Complete all four competitor battlecards with kill shots</div>
+      <div class="phase-item">Audit at-risk accounts currently with Teads / Undertone</div>
+      <div class="phase-item">Identify top 50 Win-Back targets by vertical and DMA</div>
+      <div class="phase-item">Standardize Sales Playbook and launch 2-week rep bootcamp</div>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-num">2</div>
+      <div class="phase-label">Month 2</div>
+      <div class="phase-title">ACTIVATION</div>
+      <div class="phase-item">Launch PR campaign — "Safe Harbor" positioning vs disrupted competitors</div>
+      <div class="phase-item">Executive roundtables in New York and London</div>
+      <div class="phase-item">Global sales roadshow across US, EMEA, APAC</div>
+      <div class="phase-item">Initiate 5 agency pilot programs with HoldCo targets</div>
+      <div class="phase-item">First Dailymotion co-branded EMEA activation</div>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-num">3</div>
+      <div class="phase-label">Month 3</div>
+      <div class="phase-title">ACCELERATION</div>
+      <div class="phase-item">Publish first Neuro case study with referenceable brand</div>
+      <div class="phase-item">Release "State of Open Web" report — thought leadership anchor</div>
+      <div class="phase-item">Close 3 strategic deals with named, referenceable clients</div>
+      <div class="phase-item">Finalize Q3/Q4 agency MSAs with 2 HoldCos</div>
+      <div class="phase-item">Activate APAC pilot via Dailymotion local partnerships</div>
+    </div>
+
+  </div>
+
+  <div class="card card-gold mb-32" style="text-align:center;padding:28px;">
+    <div class="label mb-8">Q1 North Star Goal</div>
+    <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--gold);margin-bottom:8px;">$5M Qualified Pipeline</div>
+    <div style="font-size:14px;color:var(--text-muted);">+ 3 referenceable Neuro case studies secured by end of Month 3</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SUCCESS METRICS -->
+  <div class="label mb-16">Success Metrics</div>
+  <div class="grid-3">
+
+    <div class="metric-card">
+      <div class="metric-type leading">Leading Indicators</div>
+      <div class="metric-item">
+        <div class="metric-bullet" style="background:var(--gold);"></div>
+        Pilot Conversion Rate <strong style="color:var(--cream);margin-left:4px;">&gt;65%</strong>
+      </div>
+      <div class="metric-item">
+        <div class="metric-bullet" style="background:var(--gold);"></div>
+        Neuro Feature Adoption <strong style="color:var(--cream);margin-left:4px;">40%</strong>
+      </div>
+      <div class="metric-item">
+        <div class="metric-bullet" style="background:var(--gold);"></div>
+        SPO Wins (HoldCos) <strong style="color:var(--cream);margin-left:4px;">5 HoldCos</strong>
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-type lagging">Lagging Indicators</div>
+      <div class="metric-item">
+        <div class="metric-bullet" style="background:var(--gumgum);"></div>
+        Net Revenue Retention <strong style="color:var(--cream);margin-left:4px;">120%</strong>
+      </div>
+      <div class="metric-item">
+        <div class="metric-bullet" style="background:var(--gumgum);"></div>
+        Market Share Growth <strong style="color:var(--cream);margin-left:4px;">+1.5%</strong>
+      </div>
+      <div class="metric-item">
+        <div class="metric-bullet" style="background:var(--gumgum);"></div>
+        Client Churn <strong style="color:var(--cream);margin-left:4px;">&lt;5%</strong>
+      </div>
+    </div>
+
+    <div class="metric-card" style="border-color:rgba(46,125,50,0.3);">
+      <div class="metric-type northstar">North Star Metric</div>
+      <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--cream);line-height:1.4;margin-top:8px;">Share of Wallet</div>
+      <div style="font-size:13px;color:var(--text-muted);margin-top:8px;line-height:1.5;">Within Top 500 Global Advertisers — measured quarterly as % of total digital video budget captured by AP vs competitive set.</div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     TAB 9 · SOCIAL & PR
+════════════════════════════════════════════ -->
+<section class="section" id="tab-social">
+  <div class="section-title">Social &amp; PR Intelligence</div>
+  <div class="section-sub">Live social signals, executive posts, LinkedIn announcements, Reddit adtech discussions, and PR releases. Hit Refresh Intel to pull the latest.</div>
+
+  <div style="background:rgba(201,160,48,0.06);border:1px solid rgba(201,160,48,0.2);border-radius:10px;padding:14px 18px;margin-bottom:28px;display:flex;align-items:center;gap:10px;">
+    <span style="font-size:16px;">📡</span>
+    <div>
+      <div style="font-size:13px;font-weight:600;color:var(--cream);margin-bottom:2px;">Sources scanned: Twitter/X · LinkedIn · Reddit · PR Newswire</div>
+      <div style="font-size:12px;color:var(--text-muted);">Direct API access to social platforms is restricted. Web search surfaces publicly indexed posts, exec announcements, and PR releases.</div>
+    </div>
+    <button onclick="refreshAllIntel()" style="margin-left:auto;background:linear-gradient(135deg,var(--gold),#b8901f);color:#060e1e;border:none;border-radius:7px;padding:8px 16px;font-family:'Syne',sans-serif;font-weight:700;font-size:12px;cursor:pointer;flex-shrink:0;">⚡ Refresh</button>
+  </div>
+
+  <div class="grid-2">
+
+    <!-- TEADS SOCIAL -->
+    <div class="card" style="border-top:3px solid #e05c2a;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <div style="width:10px;height:10px;border-radius:50%;background:#e05c2a;"></div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:#e05c2a;">Teads</div>
+        <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-dim);margin-left:auto;">Social &amp; PR Feed</span>
+      </div>
+      <div id="social-loading-teads" style="display:block;">
+        <div style="font-size:13px;color:var(--text-dim);text-align:center;padding:24px 0;">Hit ⚡ Refresh Intel to pull social signals</div>
+      </div>
+      <div id="social-feed-teads"></div>
+    </div>
+
+    <!-- SEEDTAG SOCIAL -->
+    <div class="card" style="border-top:3px solid #5bc85b;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <div style="width:10px;height:10px;border-radius:50%;background:#5bc85b;"></div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:#5bc85b;">Seedtag</div>
+        <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-dim);margin-left:auto;">Social &amp; PR Feed</span>
+      </div>
+      <div id="social-loading-seedtag" style="display:block;">
+        <div style="font-size:13px;color:var(--text-dim);text-align:center;padding:24px 0;">Hit ⚡ Refresh Intel to pull social signals</div>
+      </div>
+      <div id="social-feed-seedtag"></div>
+    </div>
+
+    <!-- UNDERTONE / PERION SOCIAL -->
+    <div class="card" style="border-top:3px solid #7b5ce0;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <div style="width:10px;height:10px;border-radius:50%;background:#7b5ce0;"></div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:#7b5ce0;">Undertone / Perion</div>
+        <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-dim);margin-left:auto;">Social &amp; PR Feed</span>
+      </div>
+      <div id="social-loading-undertone" style="display:block;">
+        <div style="font-size:13px;color:var(--text-dim);text-align:center;padding:24px 0;">Hit ⚡ Refresh Intel to pull social signals</div>
+      </div>
+      <div id="social-feed-undertone"></div>
+    </div>
+
+    <!-- GUMGUM SOCIAL -->
+    <div class="card" style="border-top:3px solid #1cb0f6;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <div style="width:10px;height:10px;border-radius:50%;background:#1cb0f6;"></div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:#1cb0f6;">GumGum</div>
+        <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-dim);margin-left:auto;">Social &amp; PR Feed</span>
+      </div>
+      <div id="social-loading-gumgum" style="display:block;">
+        <div style="font-size:13px;color:var(--text-dim);text-align:center;padding:24px 0;">Hit ⚡ Refresh Intel to pull social signals</div>
+      </div>
+      <div id="social-feed-gumgum"></div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<script>
+// ── TAB NAVIGATION ──
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const target = tab.dataset.tab;
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-' + target).classList.add('active');
+  });
+});
+
+// ── NEWS FILTER ──
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.news-item').forEach(item => {
+      if (filter === 'all' || item.dataset.company === filter) {
+        item.style.display = 'flex';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  });
+});
+
+// ── STRENGTH BARS ANIMATION ──
+const animateBars = () => {
+  document.querySelectorAll('.strength-bar-fill').forEach(bar => {
+    const w = bar.style.width;
+    bar.style.width = '0%';
+    setTimeout(() => { bar.style.width = w; }, 100);
+  });
+};
+setTimeout(animateBars, 200);
+
+// ── Re-animate bars when switching to competitors tab ──
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    if (tab.dataset.tab === 'competitors') {
+      setTimeout(animateBars, 100);
+    }
+  });
+});
+
+// ── DATE ──
+document.addEventListener('DOMContentLoaded', () => {
+  const el = document.querySelector('.header-date');
+  if (el) {
+    const now = new Date();
+    const formatted = now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    // keep existing static text — already set
+  }
+});
+
+
+// ── LIVE REFRESH INTEL ──
+const COMPETITORS_CONFIG = [
+  { id: 'teads',     name: 'Teads',           color: '#e05c2a', query: 'Teads Outbrain advertising 2026' },
+  { id: 'seedtag',   name: 'Seedtag',          color: '#5bc85b', query: 'Seedtag contextual advertising 2026' },
+  { id: 'undertone', name: 'Undertone Perion', color: '#7b5ce0', query: 'Undertone Perion One advertising 2026' },
+  { id: 'gumgum',    name: 'GumGum',           color: '#1cb0f6', query: 'GumGum contextual advertising 2026' },
+];
+
+let refreshInProgress = false;
+let newsRefreshErrors = {};
+
+function setRefreshState(loading, statusText) {
+  refreshInProgress = loading;
+  const btn = document.getElementById('refresh-btn');
+  const icon = document.getElementById('refresh-icon');
+  const label = document.getElementById('refresh-label');
+  const status = document.getElementById('refresh-status');
+  if (!btn) return;
+  btn.disabled = loading;
+  if (loading) {
+    icon.innerHTML = '<span style="display:inline-block;width:11px;height:11px;border:2px solid #060e1e;border-top-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite;"></span>';
+    label.textContent = statusText || 'Scanning...';
+    if (status) { status.style.display = 'block'; status.textContent = statusText || 'Pulling live intel...'; }
+  } else {
+    icon.textContent = '⚡';
+    label.textContent = 'Refresh Intel';
+    if (status) status.style.display = 'none';
+    const now = new Date();
+    const dateLabel = document.getElementById('header-date-label');
+    if (dateLabel) dateLabel.textContent = 'Updated ' + now.toLocaleDateString('en-US',{month:'short',day:'numeric'}) + ' · ' + now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+  }
+}
+
+function showNewsError(compId, msg) {
+  newsRefreshErrors[compId] = msg;
+  updateErrorPanel();
+}
+
+function updateErrorPanel() {
+  let panel = document.getElementById('refresh-error-panel');
+  if (!panel) {
+    panel = document.createElement('div');
+    panel.id = 'refresh-error-panel';
+    panel.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:999;display:flex;flex-direction:column;gap:8px;max-width:360px;';
+    document.body.appendChild(panel);
+  }
+  const errors = Object.entries(newsRefreshErrors);
+  if (!errors.length) { panel.innerHTML = ''; return; }
+  panel.innerHTML = errors.map(([id, msg]) => `
+    <div style="background:#1a0a0a;border:1px solid rgba(239,83,80,0.4);border-radius:8px;padding:12px 14px;font-size:12px;animation:fadeInUp 0.3s ease;">
+      <div style="color:#ef5350;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;">⚠ Search Error — ${id}</div>
+      <div style="color:rgba(232,230,223,0.6);line-height:1.5;">${msg}</div>
+    </div>`).join('');
+  setTimeout(() => { newsRefreshErrors = {}; updateErrorPanel(); }, 8000);
+}
+
+function showNewsLoading(compId) {
+  const newsList = document.getElementById('news-list');
+  if (!newsList) return;
+  const loader = document.createElement('div');
+  loader.id = 'news-loader-' + compId;
+  loader.className = 'news-item';
+  loader.style.opacity = '0.5';
+  const comp = COMPETITORS_CONFIG.find(c => c.id === compId);
+  loader.innerHTML = `
+    <div class="news-date" style="color:${comp ? comp.color : 'var(--gold)'};font-size:10px;letter-spacing:0.06em;">LIVE</div>
+    <div class="news-dot" style="background:${comp ? comp.color : 'var(--gold)'}"></div>
+    <div class="news-content" style="flex:1;">
+      <div class="shimmer-line" style="width:85%;margin-bottom:8px;"></div>
+      <div class="shimmer-line" style="width:65%;"></div>
+    </div>`;
+  newsList.insertBefore(loader, newsList.firstChild);
+}
+
+function removeNewsLoading(compId) {
+  const el = document.getElementById('news-loader-' + compId);
+  if (el) el.remove();
+}
+
+async function fetchCompetitorIntel(comp) {
+  try {
+    const resp = await fetch('/api/proxy', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1200,
+        tools: [{ type: 'web_search_20250305', name: 'web_search' }],
+        system: `You are a competitive intelligence analyst for Audience Path. Search the web for the latest news about this competitor and return ONLY valid compact JSON with no markdown fences, no extra text, no line breaks outside string values. Use this exact schema:
+{"threatScore":<1-10>,"threatChange":"up|down|stable","headline":"<10 words max>","latestIntel":"<2 sentences on most recent developments>","vulnerability":"<biggest current weakness AP can exploit>","killShot":"<sharpest one-liner AP reps can use to displace this competitor>","newsItems":[{"date":"<Mon YYYY>","title":"<headline 8 words max>","body":"<1-2 sentences of context>"},{"date":"<Mon YYYY>","title":"<headline>","body":"<context>"}]}`,
+        messages: [{ role: 'user', content: `Search for the latest news on ${comp.name} in digital advertising / ad tech 2026. Financial health, leadership, product launches, M&A, client moves. Query: ${comp.query}` }]
+      })
+    });
+    if (!resp.ok) throw new Error('API ' + resp.status);
+    const data = await resp.json();
+    if (data.error) throw new Error(data.error.message || 'API error');
+    const textBlock = (data.content || []).find(b => b.type === 'text');
+    if (!textBlock || !textBlock.text) throw new Error('No text in response');
+    const raw = textBlock.text.trim();
+    const jsonStart = raw.indexOf('{');
+    const jsonEnd = raw.lastIndexOf('}');
+    if (jsonStart === -1 || jsonEnd === -1) throw new Error('No JSON found in response');
+    return JSON.parse(raw.slice(jsonStart, jsonEnd + 1));
+  } catch(e) {
+    showNewsError(comp.id, comp.name + ': ' + (e.message || 'Unknown error. Check console.'));
+    console.error('Intel fetch failed for', comp.name, e);
+    return null;
+  }
+}
+
+async function fetchSocialIntel(comp) {
+  try {
+    const resp = await fetch('/api/proxy', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        tools: [{ type: 'web_search_20250305', name: 'web_search' }],
+        system: `You are a social media intelligence analyst. Search for recent social media activity, executive posts, LinkedIn announcements, Twitter/X mentions, Reddit discussions, and PR releases for this company. Return ONLY compact valid JSON with no markdown:
+{"posts":[{"platform":"Twitter|LinkedIn|Reddit|PR","author":"<name or handle>","date":"<Mon YYYY>","content":"<summary of post or announcement, 1-2 sentences>","signal":"<what this means for competitors, 1 sentence>"},{"platform":"...","author":"...","date":"...","content":"...","signal":"..."},{"platform":"...","author":"...","date":"...","content":"...","signal":"..."}]}`,
+        messages: [{ role: 'user', content: `Search for recent social media posts, LinkedIn executive announcements, Twitter/X mentions, Reddit adtech discussions, and PR releases about ${comp.name} ad tech company. Look for: CEO posts, product announcements, hiring signals, client announcements, industry commentary. Query: site:linkedin.com OR site:twitter.com OR site:reddit.com OR site:prnewswire.com "${comp.name}" advertising 2026` }]
+      })
+    });
+    if (!resp.ok) throw new Error('API ' + resp.status);
+    const data = await resp.json();
+    if (data.error) throw new Error(data.error.message || 'API error');
+    const textBlock = (data.content || []).find(b => b.type === 'text');
+    if (!textBlock || !textBlock.text) throw new Error('No text');
+    const raw = textBlock.text.trim();
+    const jsonStart = raw.indexOf('{');
+    const jsonEnd = raw.lastIndexOf('}');
+    if (jsonStart === -1) throw new Error('No JSON');
+    return JSON.parse(raw.slice(jsonStart, jsonEnd + 1));
+  } catch(e) {
+    console.warn('Social fetch failed for', comp.name, e);
+    return null;
+  }
+}
+
+function getThreatClass(score) {
+  if (score >= 8) return 'threat-ring threat-high';
+  if (score >= 5) return 'threat-ring threat-med';
+  return 'threat-ring threat-low';
+}
+
+function applyIntelToDOM(comp, data) {
+  if (!data) return;
+  const scoreEl = document.getElementById('threat-score-' + comp.id);
+  const ringEl  = document.getElementById('threat-ring-' + comp.id);
+  if (scoreEl) scoreEl.textContent = data.threatScore;
+  if (ringEl) ringEl.className = getThreatClass(data.threatScore);
+
+  const badgeEl = document.getElementById('live-badge-' + comp.id);
+  if (badgeEl) {
+    const arrow = data.threatChange === 'up' ? '↑' : data.threatChange === 'down' ? '↓' : '→';
+    const changeColor = data.threatChange === 'up' ? '#ef5350' : data.threatChange === 'down' ? '#43a047' : 'var(--gold)';
+    badgeEl.innerHTML = `<div class="live-intel-box">
+      <div class="live-badge"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block;animation:pulse 1.5s infinite;"></span> Live Intel</div>
+      <div style="font-size:12px;font-weight:600;color:var(--cream);margin-bottom:4px;">${data.headline}</div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.5;margin-bottom:8px;">${data.latestIntel}</div>
+      <div style="font-size:11px;color:${changeColor};font-weight:700;">${arrow} Threat ${data.threatChange === 'up' ? 'Rising' : data.threatChange === 'down' ? 'Falling' : 'Stable'} &nbsp;·&nbsp; Score: ${data.threatScore}/10</div>
+    </div>`;
+  }
+
+  const ksEl = document.getElementById('killshot-' + comp.id);
+  if (ksEl && data.killShot) ksEl.textContent = data.killShot;
+
+  const vulnEl = document.getElementById('ov-vuln-' + comp.id);
+  if (vulnEl && data.vulnerability) vulnEl.textContent = data.vulnerability;
+
+  if (comp.id === 'seedtag') {
+    const recentEl = document.getElementById('comp-recent-seedtag');
+    if (recentEl && data.latestIntel) recentEl.textContent = data.latestIntel;
+  }
+
+  // News items — deduplicate by title before inserting
+  if (data.newsItems && data.newsItems.length) {
+    const newsList = document.getElementById('news-list');
+    const existingTitles = new Set([...newsList.querySelectorAll('.news-title')].map(el => el.textContent.trim().toLowerCase().slice(0,40)));
+    [...data.newsItems].reverse().forEach(item => {
+      const titleKey = (item.title || '').toLowerCase().slice(0,40);
+      if (existingTitles.has(titleKey)) return;
+      existingTitles.add(titleKey);
+      const div = document.createElement('div');
+      div.className = 'news-item';
+      div.dataset.company = comp.id;
+      div.style.animation = 'fadeInUp 0.4s ease';
+      div.innerHTML = `
+        <div class="news-date">${item.date || 'Live'}</div>
+        <div class="news-dot" style="background:${comp.color}"></div>
+        <div class="news-content">
+          <div class="news-title">${item.title}<span class="live-news-badge">LIVE</span></div>
+          <div class="news-body">${item.body}</div>
+        </div>`;
+      newsList.insertBefore(div, newsList.firstChild);
+    });
+    const activeFilter = document.querySelector('.filter-btn.active');
+    if (activeFilter) activeFilter.click();
+  }
+}
+
+function applySocialToDOM(comp, data) {
+  if (!data || !data.posts || !data.posts.length) return;
+  const container = document.getElementById('social-feed-' + comp.id);
+  if (!container) return;
+
+  const platformIcon = { Twitter: '𝕏', LinkedIn: 'in', Reddit: 'r/', PR: 'PR' };
+  const platformColor = { Twitter: '#1d9bf0', LinkedIn: '#0a66c2', Reddit: '#ff4500', PR: 'var(--gold)' };
+
+  container.innerHTML = '';
+  data.posts.forEach(post => {
+    const icon = platformIcon[post.platform] || '📡';
+    const color = platformColor[post.platform] || 'var(--text-muted)';
+    const div = document.createElement('div');
+    div.style.cssText = 'border-bottom:1px solid rgba(255,255,255,0.05);padding:14px 0;animation:fadeInUp 0.35s ease;';
+    div.innerHTML = `
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <span style="background:${color}22;color:${color};border:1px solid ${color}44;border-radius:4px;font-size:10px;font-weight:700;padding:2px 7px;letter-spacing:0.04em;">${icon} ${post.platform}</span>
+        <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-dim);">${post.author}</span>
+        <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-dim);margin-left:auto;">${post.date}</span>
+      </div>
+      <div style="font-size:13px;color:var(--cream);line-height:1.5;margin-bottom:6px;">${post.content}</div>
+      <div style="font-size:11px;color:var(--gold);line-height:1.4;">→ ${post.signal}</div>`;
+    container.appendChild(div);
+  });
+
+  const loadingEl = document.getElementById('social-loading-' + comp.id);
+  if (loadingEl) loadingEl.style.display = 'none';
+}
+
+async function refreshAllIntel() {
+  if (refreshInProgress) return;
+  setRefreshState(true, 'Scanning news...');
+  newsRefreshErrors = {};
+
+  // Show loading shimmer in news
+  COMPETITORS_CONFIG.forEach(c => {
+    showNewsLoading(c.id);
+    const b = document.getElementById('live-badge-' + c.id);
+    if (b) b.innerHTML = '<div class="shimmer-line" style="width:90%;margin-bottom:8px;"></div><div class="shimmer-line" style="width:70%;"></div>';
+    const sl = document.getElementById('social-loading-' + c.id);
+    if (sl) { sl.style.display = 'block'; sl.innerHTML = '<div class="shimmer-line" style="width:80%;margin-bottom:6px;"></div><div class="shimmer-line" style="width:60%;margin-bottom:6px;"></div><div class="shimmer-line" style="width:70%;"></div>'; }
+    const sf = document.getElementById('social-feed-' + c.id);
+    if (sf) sf.innerHTML = '';
+  });
+
+  // Phase 1 — news + intel
+  const intelResults = await Promise.all(COMPETITORS_CONFIG.map(c => fetchCompetitorIntel(c)));
+  COMPETITORS_CONFIG.forEach((c, i) => {
+    removeNewsLoading(c.id);
+    applyIntelToDOM(c, intelResults[i]);
+  });
+
+  // Phase 2 — social
+  setRefreshState(true, 'Scanning social...');
+  const socialResults = await Promise.all(COMPETITORS_CONFIG.map(c => fetchSocialIntel(c)));
+  COMPETITORS_CONFIG.forEach((c, i) => applySocialToDOM(c, socialResults[i]));
+
+  setRefreshState(false);
+}
+
+</script>
+</body>
+</html>
